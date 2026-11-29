@@ -18,6 +18,7 @@ RISK_PATTERNS = [
     (r"组织选岗|依次选岗|按.*成绩.*选岗", "按考试总成绩选岗"),
     (r"课程试讲|试讲|专业能力测试", "面试含专业能力测试/试讲"),
     (r"三不限", "三不限岗位（竞争通常极高）"),
+    (r"偏远乡镇|乡镇锻炼|分配至[^，,；;。]*乡镇", "需分配至偏远乡镇锻炼"),
 ]
 KNOWN_CERTS = ["法律职业资格证书", "注册会计师", "英语六级", "英语四级", "计算机二级",
                "医师执业证书", "护士执业证书", "教师资格"]
@@ -212,7 +213,7 @@ def extract_conditions(row, catalog):
             if re.search(pat, desc) and label not in risks:
                 risks.append(label)
     # 三不限识别：专业不限 + 无其他硬条件
-    major_any = any(c.get("field") == "major" and c.get("value", {}).get("type") == "any"
+    major_any = any(c.get("field") == "major" and isinstance(c.get("value"), dict) and c["value"].get("type") == "any"
                     for c in children if isinstance(c, dict))
     hard = [c for c in children if c.get("field") not in ("major", "other", "edu", "degree")]
     if major_any and not hard:

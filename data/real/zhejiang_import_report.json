@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-11-29T16:32:42",
+  "catalog": "already imported",
+  "省考": {
+    "created": 591,
+    "need_manual_review": 331
+  },
+  "省考_total": 591,
+  "国考": {
+    "created": 123,
+    "need_manual_review": 120
+  },
+  "国考_total": 123,
+  "事业": {
+    "created": 222,
+    "need_manual_review": 185
+  },
+  "事业_total": 222
+}

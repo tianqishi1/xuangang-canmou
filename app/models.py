@@ -43,6 +43,7 @@ class Position(Base):
     exam_kind = Column(String)              # 考试类别 A/B/C
     open_ratio = Column(Float)              # 开考比例
     source_file = Column(String)            # 来源文件（溯源）
+    interview_ratio = Column(Float)         # 面试比例（国考 3:1 → 3.0；事业编入围比例）
 
 
 class ScoreLine(Base):
@@ -103,5 +104,7 @@ class UserProfile(Base):
     political = Column(String)              # 中共党员/中共预备党员/共青团员/群众
     grassroots_years = Column(Float)
     certs = Column(JSON, default=list)
+    age = Column(Float)                   # 年龄（周岁），浙江职位表年龄栏用
     est_score = Column(Float)
     region_pref = Column(JSON, default=list)
+

@@ -15,6 +15,7 @@ class ProfileIn(BaseModel):
     political: Optional[str] = None
     grassroots_years: Optional[float] = None
     certs: List[str] = []
+    age: Optional[float] = None
     est_score: Optional[float] = None
     region_pref: List[str] = []
 
@@ -29,3 +30,4 @@ class ProfileOut(ProfileIn):
 
     class Config:
         from_attributes = True
+

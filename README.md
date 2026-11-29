@@ -1,5 +1,7 @@
 # 选岗参谋 · M0 最小闭环
 
+[![ci](https://github.com/tianqishi1/xuangang-canmou/actions/workflows/ci.yml/badge.svg)](https://github.com/tianqishi1/xuangang-canmou/actions/workflows/ci.yml)
+
 公务员考试选岗决策 Agent 的后端核心：**职位表解析管线 → 确定性资格规则引擎 → 匹配 API**。
 设计红线：资格判断链路 LLM 零参与；任何无法判定的条件输出 UNCERTAIN（存疑），绝不假阳性 PASS。
 
